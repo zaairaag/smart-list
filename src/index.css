@@ -1,0 +1,459 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design System - Microsaas de Comparação de Ofertas
+Cores profissionais baseadas em azul/verde para melhor contraste
+*/
+
+@layer base {
+  :root {
+    /* Base colors */
+    --background: 0 0% 100%;
+    --foreground: 215 25% 27%;
+
+    /* Card colors */
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 27%;
+
+    /* Popover colors */
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 27%;
+
+    /* Primary - Professional Blue */
+    --primary: 213 94% 68%;
+    --primary-foreground: 0 0% 100%;
+    --primary-hover: 213 94% 58%;
+    --primary-light: 213 94% 95%;
+
+    /* Secondary - Success Green */
+    --secondary: 142 69% 58%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted colors */
+    --muted: 215 16% 97%;
+    --muted-foreground: 215 13% 65%;
+
+    /* Accent - Success green */
+    --accent: 142 69% 58%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 142 69% 95%;
+
+    /* Destructive - Error red */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-light: 0 72% 95%;
+
+    /* Warning - Amber */
+    --warning: 43 96% 56%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 43 96% 95%;
+
+    /* Border and input */
+    --border: 215 14% 89%;
+    --input: 215 14% 89%;
+    --ring: 213 94% 68%;
+
+    /* Radius */
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(213 94% 68%), hsl(142 69% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 94% 68%), hsl(142 69% 58%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(215 16% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px -1px hsl(215 25% 27% / 0.05);
+    --shadow-md: 0 8px 24px -6px hsl(215 25% 27% / 0.1);
+    --shadow-lg: 0 20px 40px -12px hsl(215 25% 27% / 0.15);
+    --shadow-glow: 0 0 40px hsl(213 94% 68% / 0.2);
+
+    /* Transitions */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    /* Mobile Responsiveness Variables */
+    --mobile-padding-xs: 0.5rem;  /* 8px - iPhone SE */
+    --mobile-padding-sm: 0.75rem; /* 12px - iPhone padrão */
+    --mobile-padding-md: 1rem;    /* 16px - iPhone Plus */
+    --mobile-padding-lg: 1.5rem;  /* 24px - Tablets */
+
+    /* Touch Target Sizes */
+    --touch-target-xs: 44px;  /* Minimum touch target */
+    --touch-target-sm: 48px;  /* Comfortable touch target */
+    --touch-target-md: 52px;  /* Large touch target */
+
+    /* Icon Sizes Responsivos */
+    --icon-xs: 0.875rem; /* 14px */
+    --icon-sm: 1rem;     /* 16px */
+    --icon-md: 1.25rem;  /* 20px */
+    --icon-lg: 1.5rem;   /* 24px */
+
+    --sidebar-background: 215 16% 98%;
+    --sidebar-foreground: 215 25% 27%;
+    --sidebar-primary: 215 25% 27%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 215 16% 96%;
+    --sidebar-accent-foreground: 215 25% 27%;
+    --sidebar-border: 215 14% 89%;
+    --sidebar-ring: 213 94% 68%;
+  }
+
+  .dark {
+    /* Base colors */
+    --background: 215 28% 17%;
+    --foreground: 215 20% 98%;
+
+    /* Card colors */
+    --card: 215 28% 17%;
+    --card-foreground: 215 20% 98%;
+
+    /* Popover colors */
+    --popover: 215 28% 17%;
+    --popover-foreground: 215 20% 98%;
+
+    /* Primary - Professional Blue for dark */
+    --primary: 213 94% 68%;
+    --primary-foreground: 215 28% 17%;
+    --primary-hover: 213 94% 78%;
+    --primary-light: 213 94% 15%;
+
+    /* Secondary - Success Green for dark */
+    --secondary: 142 69% 58%;
+    --secondary-foreground: 215 28% 17%;
+
+    /* Muted colors */
+    --muted: 215 28% 25%;
+    --muted-foreground: 215 20% 65%;
+
+    /* Accent - Success green for dark */
+    --accent: 142 69% 58%;
+    --accent-foreground: 215 28% 17%;
+    --accent-light: 142 69% 15%;
+
+    /* Destructive - Error red for dark */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 215 28% 17%;
+    --destructive-light: 0 72% 15%;
+
+    /* Warning - Amber for dark */
+    --warning: 43 96% 56%;
+    --warning-foreground: 215 28% 17%;
+    --warning-light: 43 96% 15%;
+
+    /* Border and input */
+    --border: 215 28% 32%;
+    --input: 215 28% 32%;
+    --ring: 213 94% 68%;
+
+    /* Gradients for dark */
+    --gradient-primary: linear-gradient(135deg, hsl(213 94% 68%), hsl(142 69% 58%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 94% 68%), hsl(142 69% 58%));
+    --gradient-card: linear-gradient(180deg, hsl(215 28% 17%), hsl(215 28% 20%));
+
+    /* Shadows for dark */
+    --shadow-sm: 0 2px 4px -1px hsl(215 28% 9% / 0.3);
+    --shadow-md: 0 8px 24px -6px hsl(215 28% 9% / 0.4);
+    --shadow-lg: 0 20px 40px -12px hsl(215 28% 9% / 0.5);
+    --shadow-glow: 0 0 40px hsl(213 94% 68% / 0.3);
+
+    /* Sidebar for dark */
+    --sidebar-background: 215 28% 20%;
+    --sidebar-foreground: 215 20% 98%;
+    --sidebar-primary: 213 94% 68%;
+    --sidebar-primary-foreground: 215 28% 17%;
+    --sidebar-accent: 215 28% 28%;
+    --sidebar-accent-foreground: 215 20% 98%;
+    --sidebar-border: 215 28% 32%;
+    --sidebar-ring: 213 94% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Safe Area Support para dispositivos modernos */
+  .safe-area-padding-top {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .safe-area-padding-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .safe-area-padding-left {
+    padding-left: env(safe-area-inset-left);
+  }
+
+  .safe-area-padding-right {
+    padding-right: env(safe-area-inset-right);
+  }
+}
+
+/* Animações customizadas */
+@layer utilities {
+  /* Fade in animation */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  /* Scale in animation */
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  /* Hover scale utility */
+  .hover-scale {
+    transition: transform 0.2s ease-out;
+  }
+  
+  .hover-scale:hover {
+    transform: scale(1.05);
+  }
+
+  /* Pulse glow effect */
+  .pulse-glow {
+    animation: pulseGlow 2s infinite;
+  }
+
+  /* Mobile-first Responsive Utilities */
+  .mobile-container {
+    @apply mx-auto px-4;
+    max-width: calc(100vw - 2rem);
+  }
+
+  /* Breakpoint específico para iPhone SE (320px) */
+  @media (max-width: 320px) {
+    .mobile-container {
+      @apply px-2;
+    }
+  }
+
+  /* Touch Target Utilities */
+  .touch-target-xs {
+    min-width: var(--touch-target-xs);
+    min-height: var(--touch-target-xs);
+  }
+
+  .touch-target-sm {
+    min-width: var(--touch-target-sm);
+    min-height: var(--touch-target-sm);
+  }
+
+  .touch-target-md {
+    min-width: var(--touch-target-md);
+    min-height: var(--touch-target-md);
+  }
+
+  /* Icon Responsive Utilities */
+  .icon-responsive-xs {
+    width: var(--icon-xs);
+    height: var(--icon-xs);
+  }
+
+  .icon-responsive-sm {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+  }
+
+  .icon-responsive-md {
+    width: var(--icon-md);
+    height: var(--icon-md);
+  }
+
+  .icon-responsive-lg {
+    width: var(--icon-lg);
+    height: var(--icon-lg);
+  }
+
+  /* Densidade de pixel alta (Retina/AMOLED) */
+  @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .retina-border {
+      border-width: 0.5px;
+    }
+    
+    .retina-text-shadow {
+      text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.1);
+    }
+  }
+
+  /* Galaxy Fold e telas dobráveis */
+  @media (max-width: 280px) {
+    .foldable-text {
+      font-size: 0.7rem;
+      line-height: 1.2;
+    }
+    
+    .foldable-padding {
+      padding: 0.25rem;
+    }
+  }
+
+  /* iPhone Pro Max e telas ultra grandes */
+  @media (min-width: 428px) {
+    .ultra-wide-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+  }
+
+/* SaaS Components */
+.saas-card {
+  @apply bg-card/80 backdrop-blur-sm border border-border shadow-sm hover:shadow-md hover:border-border/80 transition-all duration-200 rounded-xl;
+}
+
+.saas-grid {
+  @apply space-y-6;
+}
+
+/* Scrollbar styling */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-track-transparent {
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-thumb-border\/30 {
+  scrollbar-color: hsl(var(--border) / 0.3) transparent;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-track-transparent::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thumb-border\/30::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--border) / 0.3);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thumb-border\/30::-webkit-scrollbar-thumb:hover {
+    background-color: hsl(var(--border) / 0.5);
+  }
+}
+
+  /* Breakpoints Customizados */
+  .xs\:hidden {
+    @media (max-width: 320px) {
+      display: none;
+    }
+  }
+
+  .xs\:block {
+    @media (max-width: 320px) {
+      display: block;
+    }
+  }
+
+  /* Utilitários de Espaçamento Móvel */
+  .mobile-padding-xs {
+    padding: var(--mobile-padding-xs);
+  }
+
+  .mobile-padding-sm {
+    padding: var(--mobile-padding-sm);
+  }
+
+  .mobile-padding-md {
+    padding: var(--mobile-padding-md);
+  }
+
+  .mobile-padding-lg {
+    padding: var(--mobile-padding-lg);
+  }
+}
+
+/* Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsl(var(--primary) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 30px hsl(var(--primary) / 0.6);
+  }
+}
+
+/* Media Queries Específicas para Dispositivos Conhecidos */
+
+/* iPhone SE (320px) */
+@media only screen and (max-width: 320px) {
+  .card-responsive {
+    padding: 0.75rem;
+    margin: 0.5rem;
+  }
+  
+  .button-responsive {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
+
+/* iPhone 12/13/14 (375px) */
+@media only screen and (max-width: 375px) and (min-width: 321px) {
+  .card-responsive {
+    padding: 1rem;
+    margin: 0.75rem;
+  }
+  
+  .button-responsive {
+    padding: 0.625rem 1rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* iPhone 12/13/14 Plus (414px) */
+@media only screen and (max-width: 414px) and (min-width: 376px) {
+  .card-responsive {
+    padding: 1rem;
+    margin: 1rem;
+  }
+  
+  .button-responsive {
+    padding: 0.75rem 1.25rem;
+    font-size: 0.875rem;
+  }
+}
+
+/* Landscape móvel */
+@media only screen and (max-height: 500px) and (orientation: landscape) {
+  .mobile-landscape-compact {
+    padding: 0.5rem;
+    font-size: 0.875rem;
+  }
+}

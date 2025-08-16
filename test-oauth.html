@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste OAuth - PromoJUINA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover { background: #0056b3; }
+        .code {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin: 10px 0;
+            border-left: 4px solid #007bff;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Teste de OAuth - PromoJUINA</h1>
+        
+        <div id="env-status"></div>
+        <div id="oauth-status"></div>
+        
+        <h2>Ações de Teste</h2>
+        <button onclick="testEnvironment()">🔧 Testar Variáveis de Ambiente</button>
+        <button onclick="testSupabaseConnection()">🔗 Testar Conexão Supabase</button>
+        <button onclick="testGoogleOAuth()">🔐 Testar Login Google</button>
+        
+        <div id="results"></div>
+        
+        <h2>Informações do Ambiente</h2>
+        <div class="code">
+            <strong>URL Atual:</strong> <span id="current-url"></span><br>
+            <strong>Ambiente:</strong> <span id="environment"></span><br>
+            <strong>User Agent:</strong> <span id="user-agent"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        // Configurações do Supabase (substitua pelas suas)
+        const SUPABASE_URL = 'https://keptdcczjdagiivizncx.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtlcHRkY2N6amRhZ2lpdml6bmN4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI3NzgwMDcsImV4cCI6MjA2ODM1NDAwN30.cK7npj3Yqs8M3Sm0csoNuMiIQ63nfsVbh6J6wvHa9gc';
+        
+        // Importar Supabase
+        import { createClient } from 'https://cdn.skypack.dev/@supabase/supabase-js@2';
+        
+        const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        
+        // Atualizar informações da página
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('environment').textContent = window.location.hostname === 'localhost' ? 'Desenvolvimento' : 'Produção';
+        document.getElementById('user-agent').textContent = navigator.userAgent;
+        
+        // Função para mostrar resultados
+        function showResult(message, type = 'info') {
+            const results = document.getElementById('results');
+            const div = document.createElement('div');
+            div.className = `status ${type}`;
+            div.innerHTML = message;
+            results.appendChild(div);
+        }
+        
+        // Testar variáveis de ambiente
+        window.testEnvironment = function() {
+            showResult('🔧 Testando variáveis de ambiente...', 'info');
+            
+            const checks = [
+                { name: 'SUPABASE_URL', value: SUPABASE_URL, expected: 'https://keptdcczjdagiivizncx.supabase.co' },
+                { name: 'SUPABASE_ANON_KEY', value: SUPABASE_ANON_KEY, expected: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...' }
+            ];
+            
+            let allGood = true;
+            checks.forEach(check => {
+                if (check.value && check.value.startsWith(check.expected.split('...')[0])) {
+                    showResult(`✅ ${check.name}: OK`, 'success');
+                } else {
+                    showResult(`❌ ${check.name}: ERRO - ${check.value || 'UNDEFINED'}`, 'error');
+                    allGood = false;
+                }
+            });
+            
+            if (allGood) {
+                showResult('✅ Todas as variáveis de ambiente estão OK!', 'success');
+            } else {
+                showResult('❌ Problemas encontrados nas variáveis de ambiente!', 'error');
+            }
+        };
+        
+        // Testar conexão com Supabase
+        window.testSupabaseConnection = async function() {
+            showResult('🔗 Testando conexão com Supabase...', 'info');
+            
+            try {
+                const { data, error } = await supabase.auth.getSession();
+                if (error) {
+                    showResult(`❌ Erro na conexão: ${error.message}`, 'error');
+                } else {
+                    showResult('✅ Conexão com Supabase OK!', 'success');
+                    showResult(`📊 Sessão atual: ${data.session ? 'Logado' : 'Não logado'}`, 'info');
+                }
+            } catch (err) {
+                showResult(`❌ Erro na conexão: ${err.message}`, 'error');
+            }
+        };
+        
+        // Testar OAuth do Google
+        window.testGoogleOAuth = async function() {
+            showResult('🔐 Testando login com Google...', 'info');
+            
+            try {
+                const { data, error } = await supabase.auth.signInWithOAuth({
+                    provider: 'google',
+                    options: {
+                        redirectTo: window.location.origin
+                    }
+                });
+                
+                if (error) {
+                    showResult(`❌ Erro no OAuth: ${error.message}`, 'error');
+                    
+                    // Diagnóstico específico
+                    if (error.message.includes('provider is not enabled')) {
+                        showResult(`🔧 DIAGNÓSTICO: O provedor Google não está habilitado no Supabase.`, 'warning');
+                        showResult(`📋 SOLUÇÃO: Vá ao painel do Supabase → Authentication → Providers → Google e habilite.`, 'info');
+                    }
+                } else {
+                    showResult('✅ Redirecionamento para Google OAuth iniciado!', 'success');
+                }
+            } catch (err) {
+                showResult(`❌ Erro inesperado: ${err.message}`, 'error');
+            }
+        };
+        
+        // Verificar se há callback de OAuth
+        window.addEventListener('load', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('code')) {
+                showResult('🔄 Processando callback do OAuth...', 'info');
+                
+                try {
+                    const { data, error } = await supabase.auth.getSession();
+                    if (error) {
+                        showResult(`❌ Erro no callback: ${error.message}`, 'error');
+                    } else if (data.session) {
+                        showResult('✅ Login realizado com sucesso!', 'success');
+                        showResult(`👤 Usuário: ${data.session.user.email}`, 'info');
+                    }
+                } catch (err) {
+                    showResult(`❌ Erro no callback: ${err.message}`, 'error');
+                }
+            }
+        });
+        
+        // Executar teste inicial
+        setTimeout(() => {
+            testEnvironment();
+            testSupabaseConnection();
+        }, 1000);
+    </script>
+</body>
+</html>

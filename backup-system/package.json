@@ -1,0 +1,46 @@
+{
+  "name": "mercadopromo-backup-system",
+  "version": "1.0.0",
+  "description": "Sistema completo de backup e restore para Supabase - Projeto MercadoPromo",
+  "main": "backup-manager.js",
+  "scripts": {
+    "backup:full": "node backup-manager.js",
+    "backup:incremental": "node incremental-backup.js",
+    "backup:storage": "node storage-backup.js",
+    "restore": "node restore-manager.js",
+    "scheduler": "node scheduler.js",
+    "test": "node test-backup.js",
+    "install-deps": "npm install",
+    "setup": "npm run install-deps && node setup.js"
+  },
+  "keywords": [
+    "supabase",
+    "backup",
+    "restore",
+    "database",
+    "automation",
+    "mercadopromo"
+  ],
+  "author": "MercadoPromo Team",
+  "license": "MIT",
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0",
+    "node-cron": "^3.0.3",
+    "nodemailer": "^6.9.7",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mercadopromo/backup-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mercadopromo/backup-system/issues"
+  },
+  "homepage": "https://github.com/mercadopromo/backup-system#readme"
+}
